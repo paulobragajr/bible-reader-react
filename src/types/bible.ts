@@ -1,5 +1,11 @@
 export type Testament = 'AT' | 'NT'
 
+export type SpeechStatus = 'idle' | 'speaking' | 'paused' | 'error'
+
+export type SpeechProgressListener = (paragraphIndex: number | null) => void
+
+export interface SpeechOptions { rate: number; voiceURI: string }
+
 export type ThemeMode = 'light' | 'sepia' | 'dark'
 
 export type FontFamily = 'serif' | 'sans'

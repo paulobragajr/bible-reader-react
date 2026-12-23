@@ -17,6 +17,11 @@
   --text-faint: #62796e;
   --accent: #236b56;
   --accent-soft: #dfefe6;
+  --player-bg: #173b32;
+  --player-text: #f0f6f3;
+  --player-muted: #bfd1c9;
+  --player-control: #2a4a3f;
+  --player-border: #48665a;
   --highlight-yellow: rgba(246, 211, 101, 0.38);
   --highlight-green: rgba(134, 199, 148, 0.34);
   --highlight-blue: rgba(134, 179, 224, 0.32);
@@ -34,6 +39,11 @@
   --text-faint: #948069;
   --accent: #8c5222;
   --accent-soft: #e6d4b3;
+  --player-bg: #352a1e;
+  --player-text: #f4ecd8;
+  --player-muted: #d9c9a8;
+  --player-control: #544331;
+  --player-border: #76634b;
   --highlight-yellow: rgba(234, 193, 72, 0.38);
   --highlight-green: rgba(110, 174, 122, 0.32);
   --highlight-blue: rgba(108, 154, 204, 0.30);
@@ -51,6 +61,11 @@
   --text-faint: #93afa0;
   --accent: #9cdbb8;
   --accent-soft: rgba(156, 219, 184, 0.12);
+  --player-bg: #0b1411;
+  --player-text: #e5f0e9;
+  --player-muted: #aec4b8;
+  --player-control: #20382f;
+  --player-border: #365046;
   --highlight-yellow: rgba(224, 184, 72, 0.24);
   --highlight-green: rgba(98, 168, 114, 0.24);
   --highlight-blue: rgba(102, 154, 212, 0.24);
@@ -143,7 +158,19 @@ input { caret-color: var(--accent); accent-color: var(--accent); }
 .reading-context span:last-child { border-radius: 100px; background: var(--accent-soft); color: var(--accent); padding: 6px 12px; }
 .reading-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 26px 0 0; font-size: 11px; color: var(--text-muted); }
 .reader-surface article button { padding: 9px 12px; border-radius: 10px; }
+.reader-surface article button[aria-current="true"] { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 var(--accent); }
 .reader-surface article sup { font-family: var(--font-sans-ui); margin-right: 10px; color: var(--accent); }
+.audio-player { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: min(700px, calc(100% - 48px)); transform: translateX(-50%); border: 1px solid var(--player-border); border-radius: 24px; background: var(--player-bg); color: var(--player-text); color-scheme: dark; }
+.audio-player-controls { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 16px; }
+.audio-control { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; color: var(--player-text); }
+.audio-control:not(:disabled):hover { background: var(--player-control); }
+.audio-control:focus-visible, .audio-select:focus-visible { outline: 2px solid var(--player-text); outline-offset: 3px; }
+.audio-rate { width: 64px; border-radius: 100px; background: var(--player-control); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.audio-settings { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(320px, calc(100vw - 24px)); max-height: calc(100dvh - 140px); overflow-y: auto; border: 1px solid var(--player-border); border-radius: 20px; background: var(--player-bg); padding: 20px; }
+.audio-select { width: 100%; min-height: 44px; border: 1px solid var(--player-border); border-radius: 10px; background: var(--player-control); padding: 8px 10px; color: var(--player-text); font-size: 13px; }
+.reader-surface:has(.audio-player) { scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+.reader-surface:has(.audio-player) .reading-column { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+.reader-surface:has(.audio-player) .verse-action-dock { bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
 .chapter-navigation { border-top: 0; margin-top: 38px; }
 .chapter-navigation button { border-radius: 100px; background: var(--bg-subtle); }
 .chapter-navigation button:last-child { background: var(--accent); color: var(--bg-elevated); border-color: var(--accent); }
@@ -158,6 +185,9 @@ input { caret-color: var(--accent); accent-color: var(--accent); }
   .reading-column { margin: 24px auto; width: calc(100% - 40px); padding: 32px; }
 }
 @media (max-width: 600px) {
+  .audio-player { width: calc(100% - 24px); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 22px; }
+  .audio-player-controls { min-height: 68px; gap: 4px; padding: 10px 8px; }
+  .audio-rate { width: 54px; }
   .app-shell { padding: 0; }
   .app-workspace { border: 0; border-radius: 0; }
   .app-header { height: auto; min-height: 112px; padding: 14px 16px; flex-wrap: wrap; gap: 12px; }

@@ -45,7 +45,7 @@ function HighlightSwatchList({
 export function VerseActionBar(props: VerseActionBarProps) {
   const bookmarkLabel = props.isBookmarked ? 'Remover favorito' : 'Favoritar versículo'
   return (
-    <div className="fixed bottom-5 left-1/2 z-30 -translate-x-1/2 px-4">
+    <div className="verse-action-dock fixed bottom-5 left-1/2 z-30 -translate-x-1/2 px-4">
       <div className="flex items-center gap-2 rounded-2xl border border-(--border) bg-(--bg-elevated) px-3 py-2 shadow-xl" role="toolbar" aria-label="Ações do versículo">
         <span className="whitespace-nowrap border-r border-(--border) pr-2 text-xs font-semibold text-(--text-muted)">
           {props.book.abbrev} {props.chapter}:{props.verse.verse}
